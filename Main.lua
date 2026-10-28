@@ -122,6 +122,7 @@ local state = {
 
     instantPrompt = false,
     fullbright = false,
+    antiAFK = false,
 
     autoClick = false,
     burstClick = false,
@@ -456,7 +457,7 @@ local brandAccent = create("Frame", header, {
     BorderSizePixel = 0,
     BackgroundColor3 = C.red
 })
-local subtitle = textLabel(header, "UNIVERSAL  •  v3.2", 12, C.muted)
+local subtitle = textLabel(header, "UNIVERSAL  •  v3.3", 12, C.muted)
 subtitle.Position = UDim2.fromOffset(22, 33)
 
 local close = create("TextButton", header, {
@@ -2291,8 +2292,57 @@ end
 -- UTILITY
 -- =========================================
 
+-- Optional Anti-AFK: react only to Roblox idle signal, no busy polling.
+local antiAFKConnection = nil
+local antiAFKStatus = "OFF"
+local function setAntiAFK(enabled)
+    if antiAFKConnection then
+        antiAFKConnection:Disconnect()
+        antiAFKConnection = nil
+    end
+    state.antiAFK = false
+    antiAFKStatus = "OFF"
+    if not enabled then return end
+    local okService, virtualUser = pcall(function()
+        return game:GetService("VirtualUser")
+    end)
+    if not okService or not virtualUser then
+        antiAFKStatus = "Unsupported"
+        return
+    end
+    local okConnection, idleConnection = pcall(function()
+        return LP.Idled:Connect(function()
+            if not active or not state.antiAFK then return end
+            local success = pcall(function()
+                virtualUser:CaptureController()
+                virtualUser:ClickButton2(Vector2.new(0, 0))
+            end)
+            if not success then
+                antiAFKStatus = "Unsupported"
+                state.antiAFK = false
+                if antiAFKConnection then
+                    antiAFKConnection:Disconnect()
+                    antiAFKConnection = nil
+                end
+            end
+        end)
+    end)
+    if okConnection and idleConnection then
+        antiAFKConnection = idleConnection
+        state.antiAFK = true
+        antiAFKStatus = "ON"
+    else
+        antiAFKStatus = "Unsupported"
+    end
+end
+
 pages.Utility = function()
     heading("Utility")
+    toggle("Anti-AFK", "antiAFK", function(on)
+        setAntiAFK(on)
+        switch("Utility")
+    end)
+    info("Anti-AFK: " .. antiAFKStatus .. " | Idle prevention is not guaranteed.")
     toggle("Show Emergency Stop", "emergencyVisible", function(on)
         emergencyButton.Visible = on
     end)
@@ -2535,6 +2585,7 @@ local function cleanup()
     active = false
 
     stopClicker()
+    setAntiAFK(false)
     saveConfig()
     stopFly()
 
@@ -2568,4 +2619,4 @@ connect(gui.Destroying, cleanup)
 
 switch("Home")
 
-print("FREAKHUB v3.2 LIGHT THEME LOADED")
+print("FREAKHUB v3.3 LIGHT THEME LOADED")
