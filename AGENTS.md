@@ -12,3 +12,8 @@
 - Ponytail: https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md (blob d64edd32265ba21cbf5270158f04e97d96925f27; MIT).
 - Caveman: https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman/SKILL.md (blob 9a94044529e5ee1576361c891b4a271504518e6f; Apache-2.0; legacy MIT notice retained).
 - Instructions only. No executable scripts, hooks, network proxies or API configuration.
+
+## Graphify — efficient project navigation
+
+- On relevant codebase work, apply the local Graphify skill (`.agents/skills/graphify/SKILL.md`) alongside Ponytail and Caveman. Query an existing valid graph first, then verify the relevant source. If no graph exists, initialize a local code-only graph when worthwhile; otherwise use targeted reads and proceed.
+- Use the pinned open-source CLI (no hosted service or API keys), refresh only after meaningful code changes, and never commit generated graph artifacts or run paid semantic extraction. Existing QC and project rules still apply.
