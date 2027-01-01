@@ -17,3 +17,7 @@
 
 - On relevant codebase work, apply the local Graphify skill (`.agents/skills/graphify/SKILL.md`) alongside Ponytail and Caveman. Query an existing valid graph first, then verify the relevant source. If no graph exists, initialize a local code-only graph when worthwhile; otherwise use targeted reads and proceed.
 - Use the pinned open-source CLI (no hosted service or API keys), refresh only after meaningful code changes, and never commit generated graph artifacts or run paid semantic extraction. Existing QC and project rules still apply.
+
+## Additional engineering skills (on demand)
+
+- Use only the relevant local skill(s) under `.agents/skills/`: `context-engineering` (session/task context), `planning-and-task-breakdown` (complex work), `incremental-implementation` (multi-file change), `debugging-and-error-recovery` (failure), `frontend-ui-engineering` (UI), `test-driven-development` (behavior changes/bugs). Apply together with Ponytail, Caveman and Graphify without loading irrelevant skill bodies. Use existing project tests and checkpoints, avoid repeated passing checks on unchanged code, and preserve all required QC/approval gates. Adapted from addyosmani/agent-skills 0.6.22 (MIT).
